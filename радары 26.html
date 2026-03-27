@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Радар-диаграммы: Маша и Варя | Полные данные (Январь-Февраль)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .charts-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .chart-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            flex: 1;
+            min-width: 650px;
+            max-width: 700px;
+            transition: transform 0.3s;
+        }
+        
+        .chart-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .chart-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .person-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin-right: 15px;
+        }
+        
+        .masha-icon {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+        
+        .varya-icon {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+        
+        .person-name {
+            font-size: 1.8em;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 420px;
+            margin: 15px 0;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .data-table th {
+            background: #f8f9fa;
+            padding: 10px 8px;
+            text-align: left;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 8px 8px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .positive {
+            color: #28a745;
+            font-weight: 600;
+        }
+        
+        .negative {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        button:hover {
+            background: #3a8bc8;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 1400px) {
+            .charts-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .chart-card {
+                min-width: 95%;
+                max-width: 95%;
+            }
+        }
+        
+        .badge-period {
+            background: #e9ecef;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Анализ продаж по категориям</h1>
+            <p class="subtitle">Радар-диаграммы сравнения показателей (тыс. руб.) | Январь + Февраль добавлены</p>
+        </header>
+        
+        <div class="charts-container">
+            <!-- Диаграмма для Марии -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    <div class="person-icon masha-icon">М</div>
+                    <div>
+                        <div class="person-name">Мария Вилетнюк</div>
+                        <div class="badge-period">📅 Сентябрь → Февраль (6 месяцев)</div>
+                    </div>
+                </div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="mashaChart"></canvas>
+                </div>
+                
+                <table class="data-table" id="mashaTable">
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Сентябрь</th>
+                            <th>Октябрь</th>
+                            <th>Ноябрь</th>
+                            <th>Декабрь</th>
+                            <th>Январь</th>
+                            <th>Февраль</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mashaTableBody"></tbody>
+                </table>
+                
+                <div class="controls">
+                    <button onclick="toggleMashaChart()">🔄 Сменить тип графика</button>
+                    <button onclick="downloadMashaChart()">📸 Скачать график</button>
+                </div>
+            </div>
+            
+            <!-- Диаграмма для Варвары -->
+            <div class="chart-card">
+                <div class="chart-title">
+                    <div class="person-icon varya-icon">В</div>
+                    <div>
+                        <div class="person-name">Варвара Джумамурадова</div>
+                        <div class="badge-period">📅 Октябрь → Февраль (5 месяцев)</div>
+                    </div>
+                </div>
+                
+                <div class="chart-wrapper">
+                    <canvas id="varyaChart"></canvas>
+                </div>
+                
+                <table class="data-table" id="varyaTable">
+                    <thead>
+                        <tr>
+                            <th>Категория</th>
+                            <th>Октябрь</th>
+                            <th>Ноябрь</th>
+                            <th>Декабрь</th>
+                            <th>Январь</th>
+                            <th>Февраль</th>
+                        </tr>
+                    </thead>
+                    <tbody id="varyaTableBody"></tbody>
+                </table>
+                
+                <div class="controls">
+                    <button onclick="toggleVaryaChart()">🔄 Сменить тип графика</button>
+                    <button onclick="downloadVaryaChart()">📸 Скачать график</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📈 Данные в тысячах рублей | 🟢 положительные значения, 🔴 отрицательные значения</p>
+            <p id="status">✅ Chart.js загружен | Добавлены данные за Январь и Февраль (Мария + Варвара)</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== ПОЛНЫЕ ДАННЫЕ (сентябрь-декабрь + январь/февраль) ==========
+        
+        // 12 категорий едины для обеих персон
+        const categories = [
+            'МЯСО ПТИЦА', 'РЫБА МОРЕПРОДУКТЫ', 'ВЫПЕЧКА И ДЕСЕРТЫ',
+            'НАПИТКИ', 'АЛКОГОЛЬ', 'ЗАВТРАКИ И СЭНДВИЧИ',
+            'САЛАТЫ/ЗАКУСКИ', 'СУПЫ', 'ПАСТА РИЗОТТО',
+            'ДЕТСКОЕ', 'ДОПОЛНИТЕЛЬНОЕ', 'ГАРНИРЫ'
+        ];
+        
+        // --------------------------------------------------------------
+        //  МАРИЯ: исходные данные (сентябрь, октябрь, ноябрь, декабрь) + новые (январь, февраль)
+        // --------------------------------------------------------------
+        // Формат: [Сент, Окт, Ноя, Дек, Янв, Фев]
+        const mashaRawData = [
+            [-5.58, 15.2, -2.73, -21.54, -15.21, -0.45],   // МЯСО ПТИЦА
+            [-4.16, -0.07, -12.57, -9.71, -12.32, -1.56],   // РЫБА МОРЕПРОДУКТЫ
+            [-1.16, 29.81, 27.63, 7.73, 38.99, 0.52],       // ВЫПЕЧКА И ДЕСЕРТЫ
+            [12.1, 44.0, -2.29, 4.75, 24.62, 29.30],        // НАПИТКИ
+            [5.32, -8.75, -1.23, -13.19, -9.25, -10.79],    // АЛКОГОЛЬ
+            [3.01, 6.19, 23.13, 3.31, 53.97, 0.11],         // ЗАВТРАКИ И СЭНДВИЧИ
+            [-13.7, -4.19, -9.43, -4.79, -9.34, 22.15],     // САЛАТЫ/ЗАКУСКИ
+            [7.18, 2.29, -9.44, 3.75, -6.36, -2.33],        // СУПЫ
+            [-13.92, 8.42, 5.75, 2.04, -15.91, 2.42],       // ПАСТА РИЗОТТО
+            [6.06, 6.72, 2.55, 4.85, 0.09, -0.81],          // ДЕТСКОЕ
+            [-7.67, -2.55, -0.23, -21.82, -2.39, 23.77],    // ДОПОЛНИТЕЛЬНОЕ
+            [2.94, 0.19, -8.0, -6.57, 0.46, 4.26]           // ГАРНИРЫ
+        ];
+        
+        // --------------------------------------------------------------
+        //  ВАРВАРА: исходные (октябрь, ноябрь, декабрь) + новые (январь, февраль)
+        // --------------------------------------------------------------
+        // Данные предоставлены: Октябрь, Ноябрь, Декабрь (изначально) + Январь, Февраль (новые)
+        // Структура: [Окт, Ноя, Дек, Янв, Фев]
+        const varyaRawData = [
+            [22.64, 82.63, 59.72, 28.20, 30.42],    // МЯСО ПТИЦА
+            [8.48, -6.89, 3.44, 41.53, 36.21],      // РЫБА МОРЕПРОДУКТЫ
+            [17.32, 10.11, 6.96, 23.41, -0.29],     // ВЫПЕЧКА И ДЕСЕРТЫ
+            [32.08, 30.91, 40.85, 69.17, 33.29],    // НАПИТКИ
+            [15.06, 17.16, 34.09, 24.94, -0.69],    // АЛКОГОЛЬ
+            [20.7, 39.55, 55.42, 6.19, 15.46],      // ЗАВТРАКИ И СЭНДВИЧИ
+            [10.4, 37.7, 4.67, 27.29, 39.22],       // САЛАТЫ/ЗАКУСКИ
+            [9.22, 7.49, -6.56, 8.41, 7.16],        // СУПЫ
+            [2.77, 8.86, 4.09, 21.70, 6.74],        // ПАСТА РИЗОТТО
+            [9.65, 11.24, 8.13, 3.37, -8.15],       // ДЕТСКОЕ
+            [23.87, 10.65, 32.42, 13.25, 13.28],    // ДОПОЛНИТЕЛЬНОЕ
+            [1.34, 13.87, 9.37, 9.57, 6.35]         // ГАРНИРЫ
+        ];
+        
+        // ========== ФУНКЦИИ ФОРМАТИРОВАНИЯ ==========
+        function formatNumber(value) {
+            return value.toFixed(2);
+        }
+        
+        function getColorClass(value) {
+            return value >= 0 ? 'positive' : 'negative';
+        }
+        
+        // ========== ОБНОВЛЕНИЕ ТАБЛИЦ (динамическое) ==========
+        function updateMashaTable() {
+            const tbody = document.getElementById('mashaTableBody');
+            tbody.innerHTML = '';
+            
+            for (let i = 0; i < categories.length; i++) {
+                const rowData = mashaRawData[i];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 600; background-color: #fafafa;">${categories[i]}</td>
+                    <td class="${getColorClass(rowData[0])}">${formatNumber(rowData[0])}</td>
+                    <td class="${getColorClass(rowData[1])}">${formatNumber(rowData[1])}</td>
+                    <td class="${getColorClass(rowData[2])}">${formatNumber(rowData[2])}</td>
+                    <td class="${getColorClass(rowData[3])}">${formatNumber(rowData[3])}</td>
+                    <td class="${getColorClass(rowData[4])}">${formatNumber(rowData[4])}</td>
+                    <td class="${getColorClass(rowData[5])}">${formatNumber(rowData[5])}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+        
+        function updateVaryaTable() {
+            const tbody = document.getElementById('varyaTableBody');
+            tbody.innerHTML = '';
+            
+            for (let i = 0; i < categories.length; i++) {
+                const rowData = varyaRawData[i];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 600; background-color: #fafafa;">${categories[i]}</td>
+                    <td class="${getColorClass(rowData[0])}">${formatNumber(rowData[0])}</td>
+                    <td class="${getColorClass(rowData[1])}">${formatNumber(rowData[1])}</td>
+                    <td class="${getColorClass(rowData[2])}">${formatNumber(rowData[2])}</td>
+                    <td class="${getColorClass(rowData[3])}">${formatNumber(rowData[3])}</td>
+                    <td class="${getColorClass(rowData[4])}">${formatNumber(rowData[4])}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+        
+        // ========== СОЗДАНИЕ РАДАР-ДИАГРАММ (с новыми месяцами) ==========
+        
+        // ----- Диаграмма МАРИИ (6 датасетов: Сентябрь, Октябрь, Ноябрь, Декабрь, Январь, Февраль) -----
+        const mashaCtx = document.getElementById('mashaChart').getContext('2d');
+        const mashaChart = new Chart(mashaCtx, {
+            type: 'radar',
+            data: {
+                labels: categories,
+                datasets: [
+                    { label: 'Сентябрь', data: mashaRawData.map(row => row[0]), borderColor: '#ff6b6b', backgroundColor: 'rgba(255, 107, 107, 0.08)', borderWidth: 2, pointRadius: 3, tension: 0.1, fill: true },
+                    { label: 'Октябрь', data: mashaRawData.map(row => row[1]), borderColor: '#4ecdc4', backgroundColor: 'rgba(78, 205, 196, 0.08)', borderWidth: 2, pointRadius: 3, tension: 0.1, fill: true },
+                    { label: 'Ноябрь', data: mashaRawData.map(row => row[2]), borderColor: '#ffce56', backgroundColor: 'rgba(255, 206, 86, 0.08)', borderWidth: 2, pointRadius: 3, tension: 0.1, fill: true },
+                    { label: 'Декабрь', data: mashaRawData.map(row => row[3]), borderColor: '#9966ff', backgroundColor: 'rgba(153, 102, 255, 0.08)', borderWidth: 2, pointRadius: 3, tension: 0.1, fill: true },
+                    { label: 'Январь', data: mashaRawData.map(row => row[4]), borderColor: '#ff9f4a', backgroundColor: 'rgba(255, 159, 74, 0.08)', borderWidth: 2, pointRadius: 3, tension: 0.1, fill: true, borderDash: [5, 5] },
+                    { label: 'Февраль', data: mashaRawData.map(row => row[5]), borderColor: '#e84393', backgroundColor: 'rgba(232, 67, 147, 0.08)', borderWidth: 2.5, pointRadius: 4, tension: 0.1, fill: true }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12, padding: 12 } },
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${formatNumber(ctx.raw)} тыс. руб.` } }
+                },
+                scales: {
+                    r: {
+                        min: -35,
+                        max: 60,
+                        ticks: { stepSize: 15, callback: (val) => val + ' тыс.' },
+                        pointLabels: { font: { size: 10 }, color: '#2c3e50' }
+                    }
+                }
+            }
+        });
+        
+        // ----- Диаграмма ВАРВАРЫ (5 датасетов: Октябрь, Ноябрь, Декабрь, Январь, Февраль) -----
+        const varyaCtx = document.getElementById('varyaChart').getContext('2d');
+        const varyaChart = new Chart(varyaCtx, {
+            type: 'radar',
+            data: {
+                labels: categories,
+                datasets: [
+                    { label: 'Октябрь', data: varyaRawData.map(row => row[0]), borderColor: '#4ecdc4', backgroundColor: 'rgba(78, 205, 196, 0.08)', borderWidth: 2, pointRadius: 3, fill: true },
+                    { label: 'Ноябрь', data: varyaRawData.map(row => row[1]), borderColor: '#ffce56', backgroundColor: 'rgba(255, 206, 86, 0.08)', borderWidth: 2, pointRadius: 3, fill: true },
+                    { label: 'Декабрь', data: varyaRawData.map(row => row[2]), borderColor: '#9966ff', backgroundColor: 'rgba(153, 102, 255, 0.08)', borderWidth: 2, pointRadius: 3, fill: true },
+                    { label: 'Январь', data: varyaRawData.map(row => row[3]), borderColor: '#ff9f4a', backgroundColor: 'rgba(255, 159, 74, 0.08)', borderWidth: 2, pointRadius: 3, fill: true, borderDash: [5, 5] },
+                    { label: 'Февраль', data: varyaRawData.map(row => row[4]), borderColor: '#e84393', backgroundColor: 'rgba(232, 67, 147, 0.08)', borderWidth: 2.5, pointRadius: 4, fill: true }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12, padding: 12 } },
+                    tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${formatNumber(ctx.raw)} тыс. руб.` } }
+                },
+                scales: {
+                    r: {
+                        min: -20,
+                        max: 95,
+                        ticks: { stepSize: 20, callback: (val) => val + ' тыс.' },
+                        pointLabels: { font: { size: 10 }, color: '#2c3e50' }
+                    }
+                }
+            }
+        });
+        
+        // ========== ИНТЕРАКТИВ: СМЕНА ТИПА ГРАФИКА (радар / линия / бар) ==========
+        function toggleMashaChart() {
+            const types = ['radar', 'line', 'bar'];
+            let currentIdx = types.indexOf(mashaChart.config.type);
+            if (currentIdx === -1) currentIdx = 0;
+            const nextType = types[(currentIdx + 1) % types.length];
+            mashaChart.config.type = nextType;
+            mashaChart.update();
+        }
+        
+        function toggleVaryaChart() {
+            const types = ['radar', 'line', 'bar'];
+            let currentIdx = types.indexOf(varyaChart.config.type);
+            if (currentIdx === -1) currentIdx = 0;
+            const nextType = types[(currentIdx + 1) % types.length];
+            varyaChart.config.type = nextType;
+            varyaChart.update();
+        }
+        
+        // ========== СКАЧИВАНИЕ PNG ==========
+        function downloadMashaChart() {
+            const link = document.createElement('a');
+            link.download = 'maria_sales_chart.png';
+            link.href = mashaChart.toBase64Image();
+            link.click();
+        }
+        
+        function downloadVaryaChart() {
+            const link = document.createElement('a');
+            link.download = 'varvara_sales_chart.png';
+            link.href = varyaChart.toBase64Image();
+            link.click();
+        }
+        
+        // ========== ИНИЦИАЛИЗАЦИЯ: заполнение таблиц, подпись статуса ==========
+        window.onload = function() {
+            updateMashaTable();
+            updateVaryaTable();
+            const statusDiv = document.getElementById('status');
+            if (statusDiv) {
+                statusDiv.innerHTML = `✅ Chart.js v${Chart.version} | Добавлены данные за Январь и Февраль для Марии и Варвары | Радар-диаграммы обновлены.`;
+            }
+            
+            // добавим небольшую анимацию приветствия
+            console.log('Дашборд загружен: включены периоды Сентябрь–Февраль (Мария), Октябрь–Февраль (Варвара)');
+        };
+        
+        // Дополнительно: объявим функции глобально для onclick
+        window.toggleMashaChart = toggleMashaChart;
+        window.toggleVaryaChart = toggleVaryaChart;
+        window.downloadMashaChart = downloadMashaChart;
+        window.downloadVaryaChart = downloadVaryaChart;
+    </script>
+</body>
+</html>
